@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodieHub - Delicious Food Delivered</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Welcome Page Styles */
+        .welcome-page {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            max-width: 600px;
+            padding: 0 1rem;
+            line-height: 1.5;
+        }
+
+        .enter-button {
+            background-color: white;
+            color: #ff6b6b;
+            border: none;
+            padding: clamp(0.8rem, 3vw, 1rem) clamp(1.5rem, 5vw, 2.5rem);
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin: 1rem 0;
+        }
+
+        .enter-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .food-icons {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: clamp(1rem, 3vw, 2rem);
+            flex-wrap: wrap;
+        }
+
+        .food-icon {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .food-icon:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .food-icon:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        .food-icon:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Login Page Styles */
+        .login-page {
+            background-color: white;
+            display: none;
+            width: 90%;
+            max-width: 500px;
+            padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .login-title {
+            font-size: clamp(1.8rem, 6vw, 2.2rem);
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .login-subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            line-height: 1.5;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .form-input {
+            padding: clamp(0.7rem, 2vw, 0.8rem) clamp(0.8rem, 2vw, 1rem);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            transition: border-color 0.3s;
+            width: 100%;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 2px rgba(255, 107, 107, 0.2);
+        }
+
+        .login-button {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            border: none;
+            padding: clamp(0.8rem, 2vw, 1rem);
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .signup-link a {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-button {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            cursor: pointer;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .back-button:hover {
+            color: #ff8c42;
+        }
+
+        /* Signup Page Styles */
+        .signup-page {
+            background-color: white;
+            display: none;
+            width: 90%;
+            max-width: 500px;
+            padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .signup-title {
+            font-size: clamp(1.8rem, 6vw, 2.2rem);
+            color: #ff6b6b;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .signup-subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            line-height: 1.5;
+        }
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .signup-button {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            border: none;
+            padding: clamp(0.8rem, 2vw, 1rem);
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .signup-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .login-link a {
+            color: #ff6b6b;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Password Warning Styles */
+        .password-warning {
+            background-color: #ffebee;
+            color: #d32f2f;
+            padding: 0.8rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 0.9rem;
+            border: 1px solid #ffcdd2;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .password-match {
+            background-color: #e8f5e8;
+            color: #2e7d32;
+            padding: 0.8rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 0.9rem;
+            border: 1px solid #c8e6c9;
+        }
+
+        /* Search Page Styles */
+        .search-page {
+            background-color: white;
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+        }
+
+        .search-header {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-login {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+
+        .search-input::placeholder {
+            color: #666;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .voice-search-btn {
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .voice-search-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-results {
+            background: white;
+            border-radius: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .search-result-item {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #333;
+        }
+
+        .search-result-item:hover {
+            background: #f5f5f5;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .result-info {
+            flex: 1;
+        }
+
+        .result-name {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #333;
+        }
+
+        .result-price {
+            font-size: 0.9rem;
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+
+        .search-content {
+            padding: 1.5rem 1rem;
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #333;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #ff6b6b, #ffa726);
+            border-radius: 2px;
+        }
+
+        /* Categories Section */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            border-color: #ff6b6b;
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .category-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Smart Recommendations */
+        .smart-recommendations {
+            margin-bottom: 2rem;
+            display: none;
+        }
+
+        .recommendation-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #ff6b6b;
+            text-align: center;
+        }
+
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .recommendation-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .recommendation-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .recommendation-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .recommendation-info {
+            padding: 1rem;
+        }
+
+        .recommendation-name {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .recommendation-description {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .recommendation-price {
+            font-size: 1rem;
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+
+        /* Category Detail Page */
+        .category-detail-page {
+            background-color: white;
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-search {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-detail-title {
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .category-items {
+            padding: 1.5rem 1rem;
+        }
+
+        .menu-items-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .menu-item-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            display: flex;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-item-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .menu-item-info {
+            padding: 1rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .menu-item-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .menu-item-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-item-price {
+            font-size: 1.1rem;
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Animation classes */
+        .fade-out {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .fade-in {
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Success Message */
+        .success-message {
+            background-color: #4CAF50;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 1rem;
+            display: none;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 768px) {
+            .search-content, .category-items {
+                padding: 2rem;
+                max-width: 1200px;
+                margin: 0 auto;
+                width: 100%;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .menu-items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            }
+            
+            .menu-item-card {
+                flex-direction: column;
+            }
+            
+            .menu-item-image {
+                width: 100%;
+                height: 160px;
+            }
+
+            .recommendation-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-card {
+                padding: 1.2rem 1rem;
+            }
+            
+            .category-icon {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Page -->
+    <div class="welcome-page" id="welcomePage">
+        <div class="centered-content">
+            <h1 class="logo">FoodieHub</h1>
+            <p class="tagline">Delicious food delivered right to your doorstep</p>
+            <button class="enter-button" id="enterButton">Enter & Explore</button>
+            <div class="food-icons">
+                <div class="food-icon">🍕</div>
+                <div class="food-icon">🍔</div>
+                <div class="food-icon">🥤</div>
+                <div class="food-icon">🍰</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="centered-content">
+            <h2 class="login-title">Welcome Back!</h2>
+            <p class="login-subtitle">Sign in to your FoodieHub account</p>
+            
+            <div class="success-message" id="successMessage">
+                Account created successfully! Please sign in.
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="login-button">Sign In</button>
+            </form>
+            
+            <p class="signup-link">Don't have an account? <a id="signupLink">Sign up here</a></p>
+            
+            <button class="back-button" id="backButton">
+                <span>←</span> Back to Welcome
+            </button>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div class="signup-page" id="signupPage">
+        <div class="centered-content">
+            <h2 class="signup-title">Create Account</h2>
+            <p class="signup-subtitle">Join FoodieHub today</p>
+            
+            <!-- Password Warning Messages -->
+            <div class="password-warning" id="passwordWarning">
+                ⚠️ Password did not match!
+            </div>
+            <div class="password-match" id="passwordMatch">
+                ✓ Passwords match!
+            </div>
+            
+            <form class="signup-form" id="signupForm">
+                <div class="form-group">
+                    <label class="form-label" for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-input" placeholder="Enter your email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" class="form-input" placeholder="Create a password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" class="form-input" placeholder="Confirm your password" required>
+                </div>
+                
+                <button type="submit" class="signup-button">Create Account</button>
+            </form>
+            
+            <p class="login-link">Already have an account? <a id="loginLink">Sign in here</a></p>
+            
+            <button class="back-button" id="backButtonSignup">
+                <span>←</span> Back to Welcome
+            </button>
+        </div>
+    </div>
+
+    <!-- Search Page -->
+    <div class="search-page" id="searchPage">
+        <div class="search-header">
+            <button class="back-to-login" id="backToLogin">
+                <span>←</span> Back to Login
+            </button>
+            <h1 class="search-title">What are you craving?</h1>
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Try 'P' for Pizza, 'B' for Burgers, 'Di' for Drinks, 'De' for Desserts">
+                <button class="voice-search-btn" id="voiceSearchBtn">
+                    <span style="font-size: 1.2rem;">🎤</span>
+                </button>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+        
+        <div class="search-content">
+            <!-- Smart Recommendations Section -->
+            <div class="smart-recommendations" id="smartRecommendations">
+                <h2 class="recommendation-title">Smart Recommendations</h2>
+                <div class="recommendation-grid" id="recommendationGrid">
+                    <!-- Recommendations will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <h2 class="section-title">Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="pizza">
+                    <div class="category-icon">🍕</div>
+                    <div class="category-name">Pizza</div>
+                </div>
+                <div class="category-card" data-category="burgers">
+                    <div class="category-icon">🍔</div>
+                    <div class="category-name">Burgers</div>
+                </div>
+                <div class="category-card" data-category="drinks">
+                    <div class="category-icon">🥤</div>
+                    <div class="category-name">Drinks</div>
+                </div>
+                <div class="category-card" data-category="desserts">
+                    <div class="category-icon">🍰</div>
+                    <div class="category-name">Desserts</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Detail Page -->
+    <div class="category-detail-page" id="categoryDetailPage">
+        <div class="category-header">
+            <button class="back-to-search" id="backToSearch">
+                <span>←</span> Back to Search
+            </button>
+            <h1 class="category-detail-title" id="categoryTitle">Category</h1>
+        </div>
+        
+        <div class="category-items">
+            <div class="menu-items-grid" id="menuItemsGrid">
+                <!-- Menu items will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Food Database with Philippine Peso Prices
+        const foodDatabase = {
+            pizza: [
+                { 
+                    id: 1, 
+                    name: "Margherita Pizza", 
+                    description: "Fresh tomatoes, mozzarella, basil, and olive oil on our signature crust", 
+                    price: "₱499", 
+                    image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "pizza",
+                    searchTerms: ["p", "pi", "piz", "pizz", "pizza", "margherita"]
+                },
+                { 
+                    id: 2, 
+                    name: "Pepperoni Pizza", 
+                    description: "Spicy pepperoni, three cheeses, and rich tomato sauce", 
+                    price: "₱549", 
+                    image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "pizza",
+                    searchTerms: ["p", "pi", "piz", "pizz", "pizza", "pepperoni"]
+                },
+                { 
+                    id: 3, 
+                    name: "Hawaiian Pizza", 
+                    description: "Ham, pineapple, mozzarella, and tomato sauce", 
+                    price: "₱529", 
+                    image: "https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "pizza",
+                    searchTerms: ["p", "pi", "piz", "pizz", "pizza", "hawaiian"]
+                },
+                { 
+                    id: 4, 
+                    name: "Four Cheese Pizza", 
+                    description: "Mozzarella, cheddar, parmesan, and gorgonzola cheeses", 
+                    price: "₱579", 
+                    image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "pizza",
+                    searchTerms: ["p", "pi", "piz", "pizz", "pizza", "cheese"]
+                }
+            ],
+            burgers: [
+                { 
+                    id: 1, 
+                    name: "Classic Cheeseburger", 
+                    description: "Beef patty, lettuce, tomato, cheese, and special sauce", 
+                    price: "₱189", 
+                    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "burgers",
+                    searchTerms: ["b", "bu", "bur", "burg", "burge", "burger", "classic"]
+                },
+                { 
+                    id: 2, 
+                    name: "Bacon Deluxe Burger", 
+                    description: "Double beef patty, crispy bacon, cheddar, and BBQ sauce", 
+                    price: "₱249", 
+                    image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "burgers",
+                    searchTerms: ["b", "bu", "bur", "burg", "burge", "burger", "bacon"]
+                },
+                { 
+                    id: 3, 
+                    name: "Veggie Burger", 
+                    description: "Plant-based patty, fresh veggies, and signature sauce", 
+                    price: "₱179", 
+                    image: "https://images.unsplash.com/photo-1525059696034-4967a7290044?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "burgers",
+                    searchTerms: ["b", "bu", "bur", "burg", "burge", "burger", "veggie", "vegetarian"]
+                },
+                { 
+                    id: 4, 
+                    name: "Spicy Chicken Burger", 
+                    description: "Crispy chicken fillet, spicy mayo, lettuce, and pickles", 
+                    price: "₱199", 
+                    image: "https://images.unsplash.com/photo-1606755962773-d324e3833248?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "burgers",
+                    searchTerms: ["b", "bu", "bur", "burg", "burge", "burger", "chicken", "spicy"]
+                }
+            ],
+            drinks: [
+                { 
+                    id: 1, 
+                    name: "Iced Lemon Tea", 
+                    description: "Refreshing iced tea with fresh lemon slices", 
+                    price: "₱89", 
+                    image: "https://images.unsplash.com/photo-1544145945-f90425340c7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "drinks",
+                    searchTerms: ["d", "dr", "dri", "drink", "drinks", "di", "tea", "lemon"]
+                },
+                { 
+                    id: 2, 
+                    name: "Fresh Orange Juice", 
+                    description: "Freshly squeezed orange juice, served cold", 
+                    price: "₱129", 
+                    image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "drinks",
+                    searchTerms: ["d", "dr", "dri", "drink", "drinks", "di", "juice", "orange"]
+                },
+                { 
+                    id: 3, 
+                    name: "Chocolate Milkshake", 
+                    description: "Creamy chocolate milkshake with whipped cream", 
+                    price: "₱149", 
+                    image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "drinks",
+                    searchTerms: ["d", "dr", "dri", "drink", "drinks", "di", "milkshake", "chocolate"]
+                },
+                { 
+                    id: 4, 
+                    name: "Iced Coffee", 
+                    description: "Chilled coffee with milk and caramel syrup", 
+                    price: "₱119", 
+                    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "drinks",
+                    searchTerms: ["d", "dr", "dri", "drink", "drinks", "di", "coffee", "iced"]
+                }
+            ],
+            desserts: [
+                { 
+                    id: 1, 
+                    name: "Chocolate Lava Cake", 
+                    description: "Warm chocolate cake with molten center, vanilla ice cream", 
+                    price: "₱199", 
+                    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "desserts",
+                    searchTerms: ["d", "de", "des", "dess", "desse", "dessert", "desserts", "cake", "chocolate"]
+                },
+                { 
+                    id: 2, 
+                    name: "Vanilla Ice Cream", 
+                    description: "Premium vanilla ice cream with chocolate sauce", 
+                    price: "₱129", 
+                    image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "desserts",
+                    searchTerms: ["d", "de", "des", "dess", "desse", "dessert", "desserts", "ice cream", "vanilla"]
+                },
+                { 
+                    id: 3, 
+                    name: "Apple Pie", 
+                    description: "Warm apple pie with cinnamon and flaky crust", 
+                    price: "₱179", 
+                    image: "https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "desserts",
+                    searchTerms: ["d", "de", "des", "dess", "desse", "dessert", "desserts", "pie", "apple"]
+                },
+                { 
+                    id: 4, 
+                    name: "Cheesecake", 
+                    description: "New York style cheesecake with berry compote", 
+                    price: "₱219", 
+                    image: "https://images.unsplash.com/photo-1567306301408-9b74779a11af?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                    category: "desserts",
+                    searchTerms: ["d", "de", "des", "dess", "desse", "dessert", "desserts", "cheesecake"]
+                }
+            ]
+        };
+
+        // All searchable items
+        const allFoodItems = [
+            ...foodDatabase.pizza,
+            ...foodDatabase.burgers,
+            ...foodDatabase.drinks,
+            ...foodDatabase.desserts
+        ];
+
+        // Category mapping for smart search
+        const categoryMapping = {
+            'p': 'pizza',
+            'pi': 'pizza',
+            'piz': 'pizza',
+            'pizz': 'pizza',
+            'pizza': 'pizza',
+            'b': 'burgers',
+            'bu': 'burgers',
+            'bur': 'burgers',
+            'burg': 'burgers',
+            'burge': 'burgers',
+            'burger': 'burgers',
+            'd': 'drinks',
+            'dr': 'drinks',
+            'dri': 'drinks',
+            'drink': 'drinks',
+            'di': 'drinks',
+            'de': 'desserts',
+            'des': 'desserts',
+            'dess': 'desserts',
+            'desse': 'desserts',
+            'dessert': 'desserts'
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const welcomePage = document.getElementById('welcomePage');
+            const loginPage = document.getElementById('loginPage');
+            const signupPage = document.getElementById('signupPage');
+            const searchPage = document.getElementById('searchPage');
+            const categoryDetailPage = document.getElementById('categoryDetailPage');
+            const enterButton = document.getElementById('enterButton');
+            const backButton = document.getElementById('backButton');
+            const backToLogin = document.getElementById('backToLogin');
+            const backToSearch = document.getElementById('backToSearch');
+            const signupLink = document.getElementById('signupLink');
+            const loginLink = document.getElementById('loginLink');
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+            const smartRecommendations = document.getElementById('smartRecommendations');
+            const recommendationGrid = document.getElementById('recommendationGrid');
+            const categoryCards = document.querySelectorAll('.category-card');
+            const categoryTitle = document.getElementById('categoryTitle');
+            const menuItemsGrid = document.getElementById('menuItemsGrid');
+            const successMessage = document.getElementById('successMessage');
+            const passwordWarning = document.getElementById('passwordWarning');
+            const passwordMatch = document.getElementById('passwordMatch');
+
+            // Password validation function
+            function validatePasswords() {
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                // Hide both messages first
+                passwordWarning.style.display = 'none';
+                passwordMatch.style.display = 'none';
+                
+                // Only show messages if both fields have values
+                if (password && confirmPassword) {
+                    if (password === confirmPassword) {
+                        passwordMatch.style.display = 'block';
+                    } else {
+                        passwordWarning.style.display = 'block';
+                    }
+                }
+            }
+
+            // Add event listeners for password validation
+            document.getElementById('signupPassword').addEventListener('input', validatePasswords);
+            document.getElementById('confirmPassword').addEventListener('input', validatePasswords);
+
+            // Show login page when Enter & Explore is clicked
+            enterButton.addEventListener('click', function() {
+                welcomePage.style.display = 'none';
+                loginPage.style.display = 'block';
+                setTimeout(function() {
+                    loginPage.classList.add('fade-in');
+                }, 50);
+            });
+
+            // Back to welcome from login
+            backButton.addEventListener('click', function() {
+                loginPage.classList.remove('fade-in');
+                setTimeout(function() {
+                    loginPage.style.display = 'none';
+                    welcomePage.style.display = 'flex';
+                }, 500);
+            });
+
+            // Back to welcome from signup
+            document.getElementById('backButtonSignup').addEventListener('click', function() {
+                signupPage.classList.remove('fade-in');
+                setTimeout(function() {
+                    signupPage.style.display = 'none';
+                    welcomePage.style.display = 'flex';
+                }, 500);
+            });
+
+            // Signup link in login page
+            signupLink.addEventListener('click', function() {
+                loginPage.classList.remove('fade-in');
+                setTimeout(function() {
+                    loginPage.style.display = 'none';
+                    signupPage.style.display = 'block';
+                    setTimeout(function() {
+                        signupPage.classList.add('fade-in');
+                    }, 50);
+                }, 500);
+            });
+
+            // Login link in signup page
+            loginLink.addEventListener('click', function() {
+                signupPage.classList.remove('fade-in');
+                setTimeout(function() {
+                    signupPage.style.display = 'none';
+                    loginPage.style.display = 'block';
+                    setTimeout(function() {
+                        loginPage.classList.add('fade-in');
+                    }, 50);
+                }, 500);
+            });
+
+            // Login form submission
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                if (email && password) {
+                    loginPage.classList.remove('fade-in');
+                    setTimeout(function() {
+                        loginPage.style.display = 'none';
+                        searchPage.style.display = 'flex';
+                        setTimeout(function() {
+                            searchPage.classList.add('fade-in');
+                        }, 50);
+                    }, 500);
+                }
+            });
+
+            // Signup form submission
+            document.getElementById('signupForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (!email || !password || !confirmPassword) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    passwordWarning.style.display = 'block';
+                    passwordMatch.style.display = 'none';
+                    return;
+                }
+                
+                // Simulate account creation
+                setTimeout(function() {
+                    signupPage.classList.remove('fade-in');
+                    setTimeout(function() {
+                        signupPage.style.display = 'none';
+                        loginPage.style.display = 'block';
+                        successMessage.style.display = 'block';
+                        setTimeout(function() {
+                            loginPage.classList.add('fade-in');
+                        }, 50);
+                    }, 500);
+                }, 1000);
+            });
+
+            // Back to login from search
+            backToLogin.addEventListener('click', function() {
+                searchPage.classList.remove('fade-in');
+                setTimeout(function() {
+                    searchPage.style.display = 'none';
+                    loginPage.style.display = 'block';
+                    setTimeout(function() {
+                        loginPage.classList.add('fade-in');
+                    }, 50);
+                }, 500);
+            });
+
+            // Back to search from category detail
+            backToSearch.addEventListener('click', function() {
+                categoryDetailPage.classList.remove('fade-in');
+                setTimeout(function() {
+                    categoryDetailPage.style.display = 'none';
+                    searchPage.style.display = 'flex';
+                    setTimeout(function() {
+                        searchPage.classList.add('fade-in');
+                    }, 50);
+                }, 500);
+            });
+
+            // Search functionality with smart recommendations
+            searchInput.addEventListener('input', function() {
+                const query = this.value.toLowerCase().trim();
+                searchResults.innerHTML = '';
+                
+                if (query.length > 0) {
+                    // Show smart recommendations based on partial matches
+                    showSmartRecommendations(query);
+                    
+                    // Show detailed search results
+                    const filteredItems = allFoodItems.filter(item => 
+                        item.name.toLowerCase().includes(query) || 
+                        item.description.toLowerCase().includes(query) ||
+                        item.searchTerms.some(term => term.includes(query))
+                    );
+                    
+                    if (filteredItems.length > 0) {
+                        filteredItems.forEach(item => {
+                            const resultItem = document.createElement('div');
+                            resultItem.className = 'search-result-item';
+                            resultItem.innerHTML = `
+                                <img src="${item.image}" alt="${item.name}" class="result-image">
+                                <div class="result-info">
+                                    <div class="result-name">${item.name}</div>
+                                    <div class="result-price">${item.price}</div>
+                                </div>
+                            `;
+                            resultItem.addEventListener('click', function() {
+                                searchInput.value = item.name;
+                                searchResults.style.display = 'none';
+                                showCategoryItems(item.category);
+                            });
+                            searchResults.appendChild(resultItem);
+                        });
+                        searchResults.style.display = 'block';
+                    } else {
+                        const noResult = document.createElement('div');
+                        noResult.className = 'search-result-item';
+                        noResult.textContent = 'No results found';
+                        searchResults.appendChild(noResult);
+                        searchResults.style.display = 'block';
+                    }
+                } else {
+                    searchResults.style.display = 'none';
+                    smartRecommendations.style.display = 'none';
+                }
+            });
+
+            // Smart recommendations based on partial input
+            function showSmartRecommendations(query) {
+                const category = categoryMapping[query];
+                
+                if (category && foodDatabase[category]) {
+                    smartRecommendations.style.display = 'block';
+                    recommendationGrid.innerHTML = '';
+                    
+                    // Show all items from the matched category
+                    foodDatabase[category].forEach(item => {
+                        const recommendationCard = document.createElement('div');
+                        recommendationCard.className = 'recommendation-card';
+                        recommendationCard.innerHTML = `
+                            <img src="${item.image}" alt="${item.name}" class="recommendation-image">
+                            <div class="recommendation-info">
+                                <div class="recommendation-name">${item.name}</div>
+                                <div class="recommendation-description">${item.description}</div>
+                                <div class="recommendation-price">${item.price}</div>
+                            </div>
+                        `;
+                        recommendationCard.addEventListener('click', function() {
+                            searchInput.value = item.name;
+                            searchResults.style.display = 'none';
+                            showCategoryItems(item.category);
+                        });
+                        recommendationGrid.appendChild(recommendationCard);
+                    });
+                } else {
+                    smartRecommendations.style.display = 'none';
+                }
+            }
+
+            // Category click handler
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    showCategoryItems(category);
+                });
+            });
+
+            // Show category items
+            function showCategoryItems(category) {
+                searchPage.classList.remove('fade-in');
+                setTimeout(function() {
+                    searchPage.style.display = 'none';
+                    categoryDetailPage.style.display = 'flex';
+                    
+                    // Set category title
+                    const categoryNames = {
+                        pizza: "Pizza Menu",
+                        burgers: "Burgers Menu", 
+                        drinks: "Drinks Menu",
+                        desserts: "Desserts Menu"
+                    };
+                    categoryTitle.textContent = categoryNames[category];
+                    
+                    // Populate menu items
+                    menuItemsGrid.innerHTML = '';
+                    const items = foodDatabase[category];
+                    
+                    items.forEach(item => {
+                        const menuItemCard = document.createElement('div');
+                        menuItemCard.className = 'menu-item-card';
+                        menuItemCard.innerHTML = `
+                            <img src="${item.image}" alt="${item.name}" class="menu-item-image">
+                            <div class="menu-item-info">
+                                <div>
+                                    <div class="menu-item-name">${item.name}</div>
+                                    <div class="menu-item-description">${item.description}</div>
+                                </div>
+                                <div class="menu-item-bottom">
+                                    <div class="menu-item-price">${item.price}</div>
+                                    <button class="add-to-cart-btn">Add to Cart</button>
+                                </div>
+                            </div>
+                        `;
+                        menuItemsGrid.appendChild(menuItemCard);
+                    });
+                    
+                    setTimeout(function() {
+                        categoryDetailPage.classList.add('fade-in');
+                    }, 50);
+                }, 500);
+            }
+
+            // Add to cart functionality
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('add-to-cart-btn')) {
+                    const itemCard = e.target.closest('.menu-item-card');
+                    const itemName = itemCard.querySelector('.menu-item-name').textContent;
+                    const itemPrice = itemCard.querySelector('.menu-item-price').textContent;
+                    alert(`Added ${itemName} (${itemPrice}) to cart!`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
